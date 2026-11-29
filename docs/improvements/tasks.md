@@ -2,6 +2,6 @@
 
 ## IMP-T01 | Dropdown Outside Click
 
-Trạng thái: chưa bắt đầu
+Trạng thái: Done | Hash Commit: 940ca673bdb5c2192ea62c807c1544a728519c81
 
 - Đóng UserDropdownMenu khi click ra ngoài
