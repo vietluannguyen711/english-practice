@@ -18,9 +18,10 @@ import {
 } from "lucide-react";
 import type { FormEvent } from "react";
 import { useState } from "react";
-import { login, register } from "../actions/authAction";
+import { login, loginWithFacebook, loginWithGoogle, register } from "../actions/authAction";
 import { useToast } from "../context/useToast";
 import { useRouter } from "next/navigation";
+import { Facebook, Google } from "@/components/icons/SocialIcons";
 
 export default function AuthClient() {
   const [isRegistered, setIsRegistered] = useState(false);
@@ -125,7 +126,7 @@ export default function AuthClient() {
             </div>
           </header>
 
-          <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
+          <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12 space-y-4">
             <div className="mb-8 text-center">
               <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-100 bg-emerald-50 text-emerald-700">
                 {isSignUp ? <GraduationCap size={30} /> : <Languages size={29} />}
@@ -140,6 +141,29 @@ export default function AuthClient() {
               </p>
             </div>
 
+            {/* Google Login */}
+            <button
+              type="button"
+              onClick={() => loginWithGoogle()}
+              className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            >
+              <Google />
+              Tiếp tục với Google
+            </button>
+            <button
+              type="button"
+              onClick={() => loginWithFacebook()}
+              className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            >
+              <Facebook />
+              Tiếp tục với Facebook
+            </button>
+            {/* Divider */}
+            <div className="my-6 flex items-center gap-4">
+              <div className="h-px flex-1 bg-slate-200" />
+              <span className="text-xs text-slate-400">Or continue with email</span>
+              <div className="h-px flex-1 bg-slate-200" />
+            </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
                 <p
