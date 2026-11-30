@@ -58,8 +58,18 @@ public class AuthService {
     if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
       throw new UnauthorizedException("Email hay mật khẩu không hợp lệ");
     }
+
+    return createLoginResponse(user);
+  }
+
+  public LoginResponse createLoginResponse(User user) {
+    if (!user.isActive()) {
+      throw new UnauthorizedException("Email hay mật khẩu không hợp lệ");
+    }
+
     String accessToken = jwtService.generateAccessToken(user);
     String refreshToken = jwtService.generateRefreshToken(user);
-    return new LoginResponse("Login successful", accessToken, refreshToken);
+
+    return new LoginResponse("Đăng nhập thành công", accessToken, refreshToken);
   }
 }

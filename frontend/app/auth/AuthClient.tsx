@@ -20,9 +20,14 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import { login, loginWithFacebook, loginWithGoogle, register } from "../actions/authAction";
 import { useToast } from "../context/useToast";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Facebook, Google } from "@/components/icons/SocialIcons";
-
+const oauth2ErrorMessages: Record<string, string> = {
+  oauth2_failed: "Đăng nhập bằng Google hoặc Facebook không thành công.",
+  email_not_verified: "Email Google chưa được xác minh.",
+  login_denied: "Tài khoản không được phép đăng nhập.",
+  invalid_provider: "Nhà cung cấp đăng nhập không hợp lệ.",
+};
 export default function AuthClient() {
   const [isRegistered, setIsRegistered] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -36,7 +41,11 @@ export default function AuthClient() {
   const [lastName, setLastName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const searchParams = useSearchParams();
 
+  const oauth2Error = searchParams.get("error");
+
+  const errorMessage = oauth2Error ? oauth2ErrorMessages[oauth2Error] : undefined;
   const { showToast } = useToast();
   const router = useRouter();
 
@@ -140,7 +149,9 @@ export default function AuthClient() {
                   : "Đăng nhập để tiếp tục luyện tập và theo dõi tiến bộ của bạn."}
               </p>
             </div>
-
+            {errorMessage && (
+              <div className="rounded-md bg-red-50 p-3 text-sm text-red-600">{errorMessage}</div>
+            )}
             {/* Google Login */}
             <button
               type="button"

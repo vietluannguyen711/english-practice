@@ -15,6 +15,8 @@ public class SecurityConfig {
 
   private final SecurityErrorResponseWriter securityErrorResponseWriter;
   private final JwtAuthenticationFilter jwtAuthenticationFilter;
+  private final OAuth2SuccessHandler oAuth2SuccessHandler;
+  private final OAuth2FailureHandler oAuth2FailureHandler;
 
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -23,8 +25,13 @@ public class SecurityConfig {
             auth ->
                 auth.requestMatchers(HttpMethod.POST, "/api/v1/auth/**")
                     .permitAll()
+                    .requestMatchers("/oauth2/**", "/login/oauth2/**")
+                    .permitAll()
                     .anyRequest()
                     .authenticated())
+        .oauth2Login(
+            oauth2 ->
+                oauth2.successHandler(oAuth2SuccessHandler).failureHandler(oAuth2FailureHandler))
         .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
         .exceptionHandling(
             exceptions ->
