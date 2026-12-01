@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import UserDropdownMenu from "../data-display/UserDropdownMenu";
 import { logout } from "@/app/actions/authAction";
+import { authenticatedAction } from "@/app/actions/authenticatedAction";
 type UserProfile = {
   firstName: string;
   lastName: string;
@@ -19,14 +20,18 @@ export default function Header() {
   );
   useEffect(() => {
     async function fetchCurrentUser() {
-      const result = await getCurrentUser();
-      if (result.success) {
-        setUser(result.data);
-        setStatus("authenticated");
-      } else if (result.status === 401) {
-        setUser(undefined);
-        setStatus("unauthenticated");
-      } else {
+      try {
+        const result = await authenticatedAction(getCurrentUser);
+        if (result.success) {
+          setUser(result.data);
+          setStatus("authenticated");
+        } else if (result.status === 401) {
+          setUser(undefined);
+          setStatus("unauthenticated");
+        } else {
+          setStatus("error");
+        }
+      } catch {
         setStatus("error");
       }
     }
