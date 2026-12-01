@@ -2,10 +2,15 @@ package com.englishpractice.backend.controller;
 
 import com.englishpractice.backend.dto.LoginRequest;
 import com.englishpractice.backend.dto.LoginResponse;
+import com.englishpractice.backend.dto.RefreshResponse;
 import com.englishpractice.backend.dto.RegisterRequest;
 import com.englishpractice.backend.dto.RegisterResponse;
+import com.englishpractice.backend.exception.UnauthorizedException;
 import com.englishpractice.backend.service.AuthService;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import java.util.Arrays;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,5 +33,22 @@ public class AuthController {
   @PostMapping("/login")
   public LoginResponse login(@Valid @RequestBody LoginRequest request) {
     return authService.login(request);
+  }
+
+  @PostMapping("/refresh")
+  public RefreshResponse refresh(HttpServletRequest request) {
+
+    if (request.getCookies() == null) {
+      throw new UnauthorizedException("Không tìm thấy Refresh Token");
+    }
+
+    String refreshToken =
+        Arrays.stream(request.getCookies())
+            .filter(cookie -> "refreshToken".equals(cookie.getName()))
+            .findFirst()
+            .map(Cookie::getValue)
+            .orElseThrow(() -> new UnauthorizedException("Không tìm thấy Refresh Token đính kèm"));
+
+    return authService.refresh(refreshToken);
   }
 }
