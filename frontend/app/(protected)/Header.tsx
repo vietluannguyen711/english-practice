@@ -39,12 +39,7 @@ export default function Header({ title = "Overview", onMenuClick }: HeaderProps)
         </div>
 
         {/* Profile */}
-        <UserDropdownMenu
-          fullName="Luan Nguyen"
-          username="vietluannguyen711"
-          avatarUrl={null}
-          onSignOut={logout}
-        />
+        <UserDropdownMenu fullName="Luan Nguyen" avatarUrl={null} onSignOut={logout} />
       </div>
     </header>
   );
