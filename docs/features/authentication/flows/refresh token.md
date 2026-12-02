@@ -22,10 +22,10 @@ Mục đích của luồng là cấp phát Access Token mới khi Access Token h
 
 Giữ bảng Task như hiện tại:
 
-| Task ID  | Task                             | Scope                                                                         | Status | Commit Hash |
-| -------- | -------------------------------- | ----------------------------------------------------------------------------- | ------ | ----------- |
-| AUTH-T23 | Refresh Token Service            | Validate Refresh Token, kiểm tra User, tạo Access Token mới                   |        |             |
-| AUTH-T24 | Refresh Token API                | Endpoint, nhận Refresh Token Cookie, trả Access Token mới qua HttpOnly Cookie |        |             |
-| AUTH-T25 | Implement refreshAccessToken()   | Gọi Refresh API, cập nhật hoặc xóa cookies theo kết quả                       |        |             |
-| AUTH-T26 | Implement authenticatedAction.ts | Single-flight refresh và retry Action tối đa một lần                          |        |             |
-| AUTH-T27 | Update getCurrentUser()          | Sử dụng authenticatedAction helper                                            |        |             |
+| Task ID  | Task                             | Scope                                                                         | Status |
+| -------- | -------------------------------- | ----------------------------------------------------------------------------- | ------ |
+| AUTH-T23 | Refresh Token Service            | Validate Refresh Token, kiểm tra User, tạo Access Token mới                   | Done   |
+| AUTH-T24 | Refresh Token API                | Endpoint, nhận Refresh Token Cookie, trả Access Token mới qua HttpOnly Cookie | Done   |
+| AUTH-T25 | Implement refreshAccessToken()   | Gọi Refresh API, cập nhật hoặc xóa cookies theo kết quả                       | Done   |
+| AUTH-T26 | Implement authenticatedAction.ts | Single-flight refresh và retry Action tối đa một lần                          | Done   |
+| AUTH-T27 | Update getCurrentUser()          | Sử dụng authenticatedAction helper                                            | Done   |
