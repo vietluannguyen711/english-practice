@@ -175,12 +175,7 @@ export default function Sidebar({ onClose, className = "" }: SidebarProps) {
 
       {/* Footer */}
       <div className="shrink-0 border-t border-slate-100 bg-white px-5 py-4">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          <p className="text-xs font-medium text-slate-500">Personal UI Library</p>
-        </div>
-
-        <p className="mt-1 pl-4 text-xs text-slate-400">Version 1.0</p>
+        <Logo />
       </div>
     </aside>
   );

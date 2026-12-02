@@ -1,22 +1,18 @@
-import { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeftRight,
-  Smile,
-  User,
-  Book,
-  Star,
-  Code,
-  Building2,
-  Globe,
-  Heart,
-  Settings,
-  Users,
-  FlaskConical,
-  Palette,
   Accessibility,
-  Upload,
+  ArrowLeftRight,
+  FlaskConical,
   LogOut,
+  Palette,
+  Settings,
+  Smile,
+  Upload,
+  User,
+  Users,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+
+import { useEffect, useRef, useState } from "react";
 
 interface UserDropdownMenuProps {
   fullName: string;
@@ -25,15 +21,7 @@ interface UserDropdownMenuProps {
   onSignOut?: () => void;
 }
 
-const menuItems = [
-  { label: "Profile", icon: User },
-  { label: "Repositories", icon: Book },
-  { label: "Stars", icon: Star },
-  { label: "Gists", icon: Code },
-  { label: "Organizations", icon: Building2 },
-  { label: "Enterprises", icon: Globe },
-  { label: "Sponsors", icon: Heart },
-];
+const menuItems = [{ label: "Profile", icon: User, href: "/profile" }];
 
 const settingsItems = [
   { label: "Settings", icon: Settings },
@@ -68,6 +56,7 @@ export default function UserDropdownMenu({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const showAvatar = avatarUrl && !imageError;
   const initials = getInitials(fullName);
+  const router = useRouter();
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -166,9 +155,13 @@ export default function UserDropdownMenu({
             <hr className="my-2 border-slate-100" />
 
             {/* Main menu */}
-            {menuItems.map(({ label, icon: Icon }) => (
+            {menuItems.map(({ label, icon: Icon, href }) => (
               <button
                 key={label}
+                onClick={() => {
+                  router.push(href);
+                  setOpen(false);
+                }}
                 type="button"
                 className="flex w-full items-center gap-3
                   rounded-lg px-2 py-2 text-left

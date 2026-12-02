@@ -5,10 +5,11 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import UserDropdownMenu from "../data-display/UserDropdownMenu";
-import { logout } from "@/app/actions/authAction";
+
 import { authenticatedAction } from "@/app/actions/authenticatedAction";
 import { UserProfile } from "@/types";
 import Logo from "../data-display/Logo";
+import { logout } from "@/app/actions/authAction";
 
 export default function Header() {
   const [user, setUser] = useState<UserProfile>();
