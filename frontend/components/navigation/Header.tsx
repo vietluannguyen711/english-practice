@@ -7,12 +7,9 @@ import { useEffect, useState } from "react";
 import UserDropdownMenu from "../data-display/UserDropdownMenu";
 import { logout } from "@/app/actions/authAction";
 import { authenticatedAction } from "@/app/actions/authenticatedAction";
-type UserProfile = {
-  firstName: string;
-  lastName: string;
-  avatar: string;
-  email: string;
-};
+import { UserProfile } from "@/types";
+import Logo from "../data-display/Logo";
+
 export default function Header() {
   const [user, setUser] = useState<UserProfile>();
   const [status, setStatus] = useState<"loading" | "authenticated" | "unauthenticated" | "error">(
@@ -44,19 +41,7 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shadow-emerald-700/20">
-              <BookOpen size={23} />
-            </span>
-            <span>
-              <span className="block text-base font-bold tracking-tight text-slate-900">
-                English Practice
-              </span>
-              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                Learn every day
-              </span>
-            </span>
-          </Link>
+          <Logo />
 
           <nav className="hidden items-center gap-8 md:flex">
             <a

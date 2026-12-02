@@ -18,6 +18,7 @@ import {
   TableConfig,
   TablePropertiesIcon,
 } from "lucide-react";
+import Logo from "@/components/data-display/Logo";
 
 interface SidebarProps {
   onClose?: () => void;
@@ -58,16 +59,7 @@ export default function Sidebar({ onClose, className = "" }: SidebarProps) {
     <aside className={`flex h-full w-64 flex-col border-r border-slate-200 bg-white ${className}`}>
       {/* Brand */}
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm shadow-emerald-600/20">
-            <Layers size={21} />
-          </div>
-
-          <div>
-            <p className="text-sm font-bold tracking-tight text-slate-900">Personal UI</p>
-            <p className="text-xs text-slate-500">Component Library</p>
-          </div>
-        </div>
+        <Logo />
 
         <button
           type="button"
