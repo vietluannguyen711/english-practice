@@ -20,4 +20,4 @@ Mục đích của luồng là hiển thị thông tin User Profile.
 
 | Task ID | Task                        | Status | Commit |
 | ------- | --------------------------- | ------ | ------ |
-| PRO-T01 | Implement User Profile Page | Done   |        |
+| PRO-T01 | Implement User Profile Page | Reopen |        |
