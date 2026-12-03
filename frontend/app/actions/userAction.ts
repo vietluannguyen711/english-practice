@@ -1,27 +1,26 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { protectedApi } from "@/lib/api";
+import { refreshAccessToken } from "@/lib/refreshAccessToken";
 
 export async function getCurrentUser() {
-  const backendApi = process.env.BACKEND_API;
-
-  if (!backendApi) {
-    return {
-      success: false,
-      status: null,
-      message: "Cấu hình máy chủ chưa hợp lệ.",
-    };
-  }
-
   try {
-    const cookieStore = await cookies();
-    const accessToken = cookieStore.get("accessToken")?.value;
-    const response = await fetch(`${backendApi}/api/v1/users/me`, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    });
+    let response = await protectedApi("/api/v1/users/me");
+
+    if (response.status === 401) {
+      const refresh = await refreshAccessToken();
+
+      if (!refresh.success) {
+        return {
+          success: false,
+          status: refresh.status,
+          message: "Phiên đăng nhập không hợp lệ.",
+        };
+      }
+
+      // Retry đúng một lần
+      response = await protectedApi("/api/v1/users/me");
+    }
 
     const data = await response.json().catch(() => null);
 
@@ -29,7 +28,7 @@ export async function getCurrentUser() {
       return {
         success: false,
         status: response.status,
-        message: data?.message || "Truy xuất thông tin người dùng không thành công.",
+        message: data?.message || "Không thể lấy thông tin người dùng.",
       };
     }
 

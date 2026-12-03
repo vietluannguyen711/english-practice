@@ -1,15 +1,14 @@
 "use client";
 
 import { getCurrentUser } from "@/app/actions/userAction";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import UserDropdownMenu from "../data-display/UserDropdownMenu";
 
-import { authenticatedAction } from "@/app/actions/authenticatedAction";
+import { logout } from "@/app/actions/authAction";
 import { UserProfile } from "@/types";
 import Logo from "../data-display/Logo";
-import { logout } from "@/app/actions/authAction";
 
 export default function Header() {
   const [user, setUser] = useState<UserProfile>();
@@ -19,7 +18,7 @@ export default function Header() {
   useEffect(() => {
     async function fetchCurrentUser() {
       try {
-        const result = await authenticatedAction(getCurrentUser);
+        const result = await getCurrentUser();
         if (result.success) {
           setUser(result.data);
           setStatus("authenticated");

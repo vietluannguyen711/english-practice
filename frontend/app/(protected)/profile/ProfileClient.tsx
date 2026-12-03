@@ -5,7 +5,7 @@ interface UserProfileClientProps {
   user: UserProfile;
 }
 
-export default function UserProfileClient({ user }: UserProfileClientProps) {
+export default function ProfileClient({ user }: UserProfileClientProps) {
   const fullName = `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim();
 
   const initials = [user.firstName, user.lastName]
