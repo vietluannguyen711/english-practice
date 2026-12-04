@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { refreshAccessToken } from "./refreshAccessToken";
 
 const BACKEND_API = process.env.BACKEND_API;
 
@@ -33,4 +34,20 @@ export async function protectedApi(path: string, options: RequestInit = {}) {
     headers,
     cache: "no-store",
   });
+}
+export async function authenticatedApi(path: string, options: RequestInit = {}) {
+  let response = await protectedApi(path, options);
+
+  if (response.status !== 401) {
+    return response;
+  }
+
+  const refresh = await refreshAccessToken();
+
+  if (!refresh.success) {
+    return response;
+  }
+
+  // Retry đúng một lần
+  return protectedApi(path, options);
 }

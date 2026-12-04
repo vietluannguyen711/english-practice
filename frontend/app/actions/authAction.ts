@@ -143,7 +143,7 @@ export async function loginWithGoogle() {
   const backendUrl = process.env.BACKEND_API;
 
   if (!backendUrl) {
-    throw new Error("BACKEND_API is not configured");
+    throw new Error("Cấu hình máy chủ chưa hợp lệ.");
   }
 
   redirect(`${backendUrl}/oauth2/authorization/google`);
@@ -153,7 +153,7 @@ export async function loginWithFacebook() {
   const backendUrl = process.env.BACKEND_API;
 
   if (!backendUrl) {
-    throw new Error("BACKEND_API is not configured");
+    throw new Error("Cấu hình máy chủ chưa hợp lệ.");
   }
 
   redirect(`${backendUrl}/oauth2/authorization/facebook`);
