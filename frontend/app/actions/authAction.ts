@@ -20,15 +20,6 @@ export async function register({
   confirmPassword,
   email,
 }: RegisterProps) {
-  const backendApi = process.env.BACKEND_API;
-
-  if (!backendApi) {
-    return {
-      success: false,
-      message: "Cấu hình máy chủ chưa hợp lệ.",
-    };
-  }
-
   try {
     const response = await publicApi("/api/v1/auth/register", {
       method: "POST",
@@ -69,15 +60,6 @@ type LoginProps = {
   email: string;
 };
 export async function login({ password, email }: LoginProps) {
-  const backendApi = process.env.BACKEND_API;
-
-  if (!backendApi) {
-    return {
-      success: false,
-      message: "Cấu hình máy chủ chưa hợp lệ.",
-    };
-  }
-
   try {
     const response = await publicApi("/api/v1/auth/login", {
       method: "POST",
