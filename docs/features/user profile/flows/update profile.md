@@ -58,7 +58,9 @@ Trả về thông tin Profile mới nhất sau khi cập nhật thành công.
 
 ### 4. Task List
 
-| Task ID | Task                          | Status | Commit |
-| ------- | ----------------------------- | ------ | ------ |
-| PRO-T02 | User Profile Update API (PUT) |        |        |
-| PRO-T03 | Update User Profile Action    |        |        |
+PRO-T02 User Profile Update API (PUT)
+PRO-T03 Update User Profile Action  
+PRO-T04 Update Profile UI – thêm nút Edit Profile và modal chỉnh sửa thông tin
+PRO-T05 Upload Avatar UI – thêm nút đổi ảnh và modal chọn ảnh
+PRO-T06 Upload Avatar API – Backend xử lý upload
+PRO-T07 Upload Avatar Action – Frontend gọi API và cập nhật giao diện
