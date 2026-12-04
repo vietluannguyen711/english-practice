@@ -1,7 +1,6 @@
 "use server";
 
-import { authenticatedApi, protectedApi } from "@/lib/api";
-import { refreshAccessToken } from "@/lib/refreshAccessToken";
+import { authenticatedApi } from "@/lib/api";
 
 export async function getCurrentUser() {
   try {
@@ -14,6 +13,50 @@ export async function getCurrentUser() {
         success: false,
         status: response.status,
         message: data?.message || "Không thể lấy thông tin người dùng.",
+      };
+    }
+
+    return {
+      success: true,
+      status: response.status,
+      data,
+    };
+  } catch {
+    return {
+      success: false,
+      status: null,
+      message: "Không thể kết nối đến máy chủ.",
+    };
+  }
+}
+
+type UpdateUserProfileProps = {
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string;
+};
+
+export async function updateUserProfile({
+  firstName,
+  lastName,
+  dateOfBirth,
+}: UpdateUserProfileProps) {
+  try {
+    const response = await authenticatedApi("/api/v1/users/me", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ firstName, lastName, dateOfBirth }),
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      return {
+        success: false,
+        status: response.status,
+        message: data?.message || "Không thể cập nhật thông tin người dùng.",
       };
     }
 
