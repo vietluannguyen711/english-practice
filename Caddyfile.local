@@ -1,0 +1,27 @@
+:80 {
+    # Next.js Route Handler proxy ảnh phải được chuyển tới Frontend.
+    handle /api/media/* {
+        reverse_proxy frontend:3000
+    }
+
+    # API, OAuth2 authorization/callback và file upload được chuyển tới Backend.
+    handle /api/* {
+        reverse_proxy backend:8080
+    }
+
+    handle /oauth2/* {
+        reverse_proxy backend:8080
+    }
+
+    handle /login/oauth2/* {
+        reverse_proxy backend:8080
+    }
+
+    handle /uploads/* {
+        reverse_proxy backend:8080
+    }
+
+    handle {
+        reverse_proxy frontend:3000
+    }
+}

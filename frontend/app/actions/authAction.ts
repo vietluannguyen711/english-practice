@@ -128,7 +128,7 @@ export async function loginWithGoogle() {
     throw new Error("Cấu hình máy chủ chưa hợp lệ.");
   }
 
-  redirect(`${backendUrl}/oauth2/authorization/google`);
+  redirect(`/oauth2/authorization/google`);
 }
 
 export async function loginWithFacebook() {
@@ -138,7 +138,7 @@ export async function loginWithFacebook() {
     throw new Error("Cấu hình máy chủ chưa hợp lệ.");
   }
 
-  redirect(`${backendUrl}/oauth2/authorization/facebook`);
+  redirect(`/oauth2/authorization/facebook`);
 }
 export async function refreshSession() {
   return refreshAccessToken();

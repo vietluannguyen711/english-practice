@@ -1,0 +1,77 @@
+services:
+  postgresql:
+    image: postgres:17-alpine
+    container_name: english-practice-postgresql
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: english-practice-backend
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    environment:
+      DB_HOST: postgresql
+      DB_PORT: 5432
+      FRONTEND_URL: ${FRONTEND_URL}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI}
+      APP_UPLOAD_AVATAR_DIR: uploads/avatars
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    expose:
+      - "8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: english-practice-frontend
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    environment:
+      BACKEND_API: http://backend:8080
+      NODE_ENV: production
+    depends_on:
+      - backend
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: english-practice-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  postgresql_data:
+  caddy_data:
+  caddy_config:
