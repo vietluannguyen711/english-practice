@@ -73,3 +73,42 @@ export async function updateUserProfile({
     };
   }
 }
+
+export async function uploadAvatar(formData: FormData) {
+  try {
+    const response = await authenticatedApi("/api/v1/users/me/avatar", {
+      method: "PUT",
+      body: formData,
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      return {
+        success: false,
+        status: response.status,
+        message: data?.message || "Không thể cập nhật ảnh đại diện.",
+      };
+    }
+
+    if (typeof data?.avatar !== "string" || !data.avatar) {
+      return {
+        success: false,
+        status: response.status,
+        message: "Dữ liệu ảnh đại diện trả về không hợp lệ.",
+      };
+    }
+
+    return {
+      success: true,
+      status: response.status,
+      data,
+    };
+  } catch {
+    return {
+      success: false,
+      status: null,
+      message: "Không thể kết nối đến máy chủ.",
+    };
+  }
+}

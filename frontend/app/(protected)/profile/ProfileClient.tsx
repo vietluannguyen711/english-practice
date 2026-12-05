@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { UserProfile } from "@/types";
-import { CalendarDays, Mail, ShieldCheck, UserRound, Pencil, X } from "lucide-react";
-import { updateUserProfile } from "@/app/actions/userAction";
+import { CalendarDays, Mail, ShieldCheck, UserRound, Pencil, X, ImagePlus } from "lucide-react";
+import { updateUserProfile, uploadAvatar } from "@/app/actions/userAction";
 
 interface UserProfileClientProps {
   user: UserProfile;
@@ -15,12 +15,74 @@ export default function ProfileClient({ user }: UserProfileClientProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
+  const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false);
+  const [selectedAvatar, setSelectedAvatar] = useState<File | null>(null);
+  const [avatarPreview, setAvatarPreview] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
+  const [avatarError, setAvatarError] = useState("");
+
   const [formData, setFormData] = useState({
     firstName: user.firstName ?? "",
     lastName: user.lastName ?? "",
     dateOfBirth: user.dateOfBirth ?? "",
   });
 
+  const handleAvatarUpload = async () => {
+    if (!selectedAvatar) {
+      setAvatarError("Vui lòng chọn ảnh đại diện.");
+      return;
+    }
+
+    setIsUploading(true);
+    setAvatarError("");
+
+    try {
+      const formData = new FormData();
+      formData.append("avatar", selectedAvatar);
+
+      const result = await uploadAvatar(formData);
+
+      if (!result.success) {
+        setAvatarError(result.message);
+        return;
+      }
+
+      setProfile((current) => ({
+        ...current,
+        avatar: result.data.avatar,
+      }));
+
+      setIsAvatarModalOpen(false);
+      setSelectedAvatar(null);
+    } catch {
+      setAvatarError("Không thể tải ảnh đại diện lên.");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      setAvatarError("Chỉ chấp nhận ảnh JPG, JPEG, PNG hoặc WEBP.");
+      setSelectedAvatar(null);
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setAvatarError("Dung lượng ảnh tối đa là 5 MB.");
+      setSelectedAvatar(null);
+      return;
+    }
+
+    setAvatarError("");
+    setSelectedAvatar(file);
+  };
   const fullName = `${profile.firstName ?? ""} ${profile.lastName ?? ""}`.trim();
 
   const initials = [profile.firstName, profile.lastName]
@@ -90,6 +152,20 @@ export default function ProfileClient({ user }: UserProfileClientProps) {
     }
   };
 
+  useEffect(() => {
+    if (!selectedAvatar) {
+      setAvatarPreview("");
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(selectedAvatar);
+    setAvatarPreview(previewUrl);
+
+    return () => {
+      URL.revokeObjectURL(previewUrl);
+    };
+  }, [selectedAvatar]);
+
   const profileItems = [
     {
       label: "Tên",
@@ -132,16 +208,31 @@ export default function ProfileClient({ user }: UserProfileClientProps) {
 
         <div className="px-5 pb-6 sm:px-8">
           <div className="-mt-12 flex flex-col gap-4 sm:-mt-14 sm:flex-row sm:items-end">
-            <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-emerald-50 text-2xl font-bold text-emerald-700 shadow-sm sm:h-28 sm:w-28">
-              {profile.avatar ? (
-                <img
-                  src={profile.avatar}
-                  alt={fullName || "Avatar"}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                initials || "?"
-              )}
+            <div className="flex shrink-0 flex-col items-center gap-2">
+              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-emerald-50 text-2xl font-bold text-emerald-700 shadow-sm sm:h-28 sm:w-28">
+                {profile.avatar ? (
+                  <img
+                    src={`/api/media/avatars/${profile.avatar.split("/").pop()}`}
+                    alt={fullName || "Avatar"}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  initials || "?"
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAvatarError("");
+                  setSelectedAvatar(null);
+                  setIsAvatarModalOpen(true);
+                }}
+                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 hover:text-emerald-800"
+              >
+                <ImagePlus size={14} />
+                Đổi ảnh
+              </button>
             </div>
 
             <div className="min-w-0 flex-1 pb-1">
@@ -302,6 +393,93 @@ export default function ProfileClient({ user }: UserProfileClientProps) {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {isAvatarModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="avatar-modal-title"
+            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+          >
+            <div className="mb-6 flex items-center justify-between">
+              <h3 id="avatar-modal-title" className="text-lg font-bold text-slate-900">
+                Đổi ảnh đại diện
+              </h3>
+
+              <button
+                type="button"
+                disabled={isUploading}
+                onClick={() => setIsAvatarModalOpen(false)}
+                aria-label="Đóng"
+                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="flex flex-col items-center gap-4">
+              <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
+                {avatarPreview ? (
+                  <img
+                    src={avatarPreview}
+                    alt="Avatar preview"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <ImagePlus size={36} className="text-slate-400" />
+                )}
+              </div>
+
+              <label className="w-full cursor-pointer rounded-lg border border-dashed border-slate-300 p-4 text-center transition hover:border-emerald-500 hover:bg-emerald-50">
+                <ImagePlus size={22} className="mx-auto mb-2 text-emerald-600" />
+
+                <span className="block text-sm font-medium text-slate-700">
+                  Chọn ảnh từ thiết bị
+                </span>
+
+                <span className="mt-1 block text-xs text-slate-500">
+                  JPG, JPEG, PNG, WEBP · Tối đa 5 MB
+                </span>
+
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleAvatarChange}
+                  disabled={isUploading}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            {avatarError && (
+              <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+                {avatarError}
+              </p>
+            )}
+
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                disabled={isUploading}
+                onClick={() => setIsAvatarModalOpen(false)}
+                className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              >
+                Hủy
+              </button>
+
+              <button
+                type="button"
+                disabled={!selectedAvatar || isUploading}
+                onClick={handleAvatarUpload}
+                className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isUploading ? "Đang tải lên..." : "Tải ảnh lên"}
+              </button>
+            </div>
           </div>
         </div>
       )}
