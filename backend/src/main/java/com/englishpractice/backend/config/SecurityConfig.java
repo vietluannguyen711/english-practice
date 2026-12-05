@@ -29,6 +29,8 @@ public class SecurityConfig {
                     .permitAll()
                     .requestMatchers("/oauth2/**", "/login/oauth2/**")
                     .permitAll()
+                    .requestMatchers(HttpMethod.GET, "/uploads/avatars/**")
+                    .permitAll()
                     .anyRequest()
                     .authenticated())
         .oauth2Login(
