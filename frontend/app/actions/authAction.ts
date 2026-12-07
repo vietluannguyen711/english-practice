@@ -122,22 +122,10 @@ export async function logout() {
   redirect("/auth");
 }
 export async function loginWithGoogle() {
-  const backendUrl = process.env.BACKEND_API;
-
-  if (!backendUrl) {
-    throw new Error("Cấu hình máy chủ chưa hợp lệ.");
-  }
-
   redirect(`/oauth2/authorization/google`);
 }
 
 export async function loginWithFacebook() {
-  const backendUrl = process.env.BACKEND_API;
-
-  if (!backendUrl) {
-    throw new Error("Cấu hình máy chủ chưa hợp lệ.");
-  }
-
   redirect(`/oauth2/authorization/facebook`);
 }
 export async function refreshSession() {
