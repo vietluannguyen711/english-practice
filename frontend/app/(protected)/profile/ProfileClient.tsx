@@ -211,11 +211,20 @@ export default function ProfileClient({ user }: UserProfileClientProps) {
             <div className="flex shrink-0 flex-col items-center gap-2">
               <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-emerald-50 text-2xl font-bold text-emerald-700 shadow-sm sm:h-28 sm:w-28">
                 {profile.avatar ? (
-                  <img
-                    src={`/api/media/avatars/${profile.avatar.split("/").pop()}`}
-                    alt={fullName || "Avatar"}
-                    className="h-full w-full object-cover"
-                  />
+                  profile.avatar.startsWith("http") ? (
+                    <img
+                      src={`${profile.avatar}`}
+                      alt={fullName || "Avatar"}
+                      className="h-full w-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <img
+                      src={`/api/media/avatars/${profile.avatar.split("/").pop()}`}
+                      alt={fullName || "Avatar"}
+                      className="h-full w-full object-cover"
+                    />
+                  )
                 ) : (
                   initials || "?"
                 )}
