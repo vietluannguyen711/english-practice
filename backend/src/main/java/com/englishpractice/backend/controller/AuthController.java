@@ -1,5 +1,6 @@
 package com.englishpractice.backend.controller;
 
+import com.englishpractice.backend.dto.ForgotPasswordRequest;
 import com.englishpractice.backend.dto.LoginRequest;
 import com.englishpractice.backend.dto.LoginResponse;
 import com.englishpractice.backend.dto.RefreshResponse;
@@ -28,6 +29,13 @@ public class AuthController {
   @PostMapping("/register")
   public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest request) {
     return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
+  }
+
+  @PostMapping("/forgot-password")
+  public ResponseEntity<String> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+    authService.processForgotPassword(request);
+    // Trả về ApiResponse theo đúng format chuẩn của hệ thống
+    return ResponseEntity.ok("Liên kết đặt lại mật khẩu đã được gửi vào email của bạn.");
   }
 
   @PostMapping("/login")
