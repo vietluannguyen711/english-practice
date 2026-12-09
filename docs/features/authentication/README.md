@@ -5,3 +5,4 @@
 - Register
 - Login
 - Logout
+- Forgot Password
