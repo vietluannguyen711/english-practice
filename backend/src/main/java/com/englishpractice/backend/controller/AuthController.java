@@ -6,6 +6,7 @@ import com.englishpractice.backend.dto.LoginResponse;
 import com.englishpractice.backend.dto.RefreshResponse;
 import com.englishpractice.backend.dto.RegisterRequest;
 import com.englishpractice.backend.dto.RegisterResponse;
+import com.englishpractice.backend.dto.ResetPasswordRequest;
 import com.englishpractice.backend.exception.UnauthorizedException;
 import com.englishpractice.backend.service.AuthService;
 import jakarta.servlet.http.Cookie;
@@ -36,6 +37,13 @@ public class AuthController {
     authService.processForgotPassword(request);
     // Trả về ApiResponse theo đúng format chuẩn của hệ thống
     return ResponseEntity.ok("Liên kết đặt lại mật khẩu đã được gửi vào email của bạn.");
+  }
+
+  @PostMapping("/reset-password")
+  public ResponseEntity<Void> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+    authService.resetPassword(request);
+
+    return ResponseEntity.noContent().build();
   }
 
   @PostMapping("/login")

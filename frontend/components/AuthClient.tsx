@@ -18,8 +18,8 @@ import {
 } from "lucide-react";
 import type { FormEvent } from "react";
 import { useState } from "react";
-import { login, loginWithFacebook, loginWithGoogle, register } from "../actions/authAction";
-import { useToast } from "../context/useToast";
+import { login, loginWithFacebook, loginWithGoogle, register } from "../app/actions/authAction";
+import { useToast } from "../app/context/useToast";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Facebook, Google } from "@/components/icons/SocialIcons";
 const oauth2ErrorMessages: Record<string, string> = {

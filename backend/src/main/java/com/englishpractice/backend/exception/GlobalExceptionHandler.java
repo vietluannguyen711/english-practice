@@ -45,6 +45,15 @@ public class GlobalExceptionHandler {
         .build();
   }
 
+  @ExceptionHandler(InvalidTokenException.class)
+  public ErrorResponse handleInvalidToken(InvalidTokenException ex) {
+    return ErrorResponse.builder()
+        .status(HttpStatus.BAD_REQUEST.value())
+        .message(ex.getMessage())
+        .timestamp(LocalDateTime.now())
+        .build();
+  }
+
   @ExceptionHandler(AccessDeniedException.class)
   @ResponseStatus(HttpStatus.FORBIDDEN)
   public ErrorResponse handleAccessDeniedException(AccessDeniedException ex) {

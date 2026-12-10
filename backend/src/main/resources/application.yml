@@ -4,21 +4,21 @@ spring:
   application:
     name: backend
   mail:
-        host: smtp.gmail.com
-        port: 587
-        username: ${MAIL_USERNAME}
-        # 🎯 Nhập 16 ký tự Mật khẩu ứng dụng (App Password) Google vào đây
-        password: ${MAIL_PASSWORD}
-        properties:
-            mail:
-                smtp:
-                    auth: true
-                    connectiontimeout: 5000
-                    timeout: 5000
-                    writetimeout: 5000
-                    starttls:
-                        enable: true
-                        required: true
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    # 🎯 Nhập 16 ký tự Mật khẩu ứng dụng (App Password) Google vào đây
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+          starttls:
+            enable: true
+            required: true
   servlet:
     multipart:
       max-file-size: 5MB

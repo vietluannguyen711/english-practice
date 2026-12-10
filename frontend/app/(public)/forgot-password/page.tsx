@@ -1,10 +1,35 @@
+"use client";
+import { ArrowLeft, KeyRound, Mail } from "lucide-react";
 import Link from "next/link";
-import { KeyRound, Mail, ArrowLeft } from "lucide-react";
 
-import TextInput from "@/components/forms/TextInput";
+import { forgotPassword } from "@/app/actions/authAction";
+import { useToast } from "@/app/context/useToast";
 import Button from "@/components/forms/Button";
+import TextInput from "@/components/forms/TextInput";
+import { useState } from "react";
 
 export default function ForgotPasswordPage() {
+  const [email, setEmail] = useState<string>("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const { showToast } = useToast();
+  const [formData, setFormData] = useState({ email: "" });
+  const handleForgotPassword = async () => {
+    try {
+      setLoading(true);
+      const result = await forgotPassword({ email });
+      if (!result.success) {
+        setError(result.message);
+        showToast(result.message, "error");
+        return;
+      }
+      showToast(result.message, "success");
+    } catch {
+      setError("Lỗi xảy ra");
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-8">
       <section className="flex w-full max-w-md flex-col rounded-2xl border border-white bg-white px-6 py-10 shadow-sm sm:px-10">
@@ -48,9 +73,18 @@ export default function ForgotPasswordPage() {
             autoComplete="email"
             required
             className="h-12 rounded-xl"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
           />
 
-          <Button variant="primary" size="lg" type="button" className="w-full rounded-xl">
+          <Button
+            variant="primary"
+            size="lg"
+            type="button"
+            className="w-full rounded-xl"
+            onClick={handleForgotPassword}
+            disabled={loading}
+          >
             Gửi yêu cầu đặt lại mật khẩu
           </Button>
         </div>

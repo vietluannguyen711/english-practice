@@ -131,3 +131,73 @@ export async function loginWithFacebook() {
 export async function refreshSession() {
   return refreshAccessToken();
 }
+
+type ForgotPasswordProps = {
+  email: string;
+};
+export async function forgotPassword({ email }: ForgotPasswordProps) {
+  try {
+    const response = await publicApi("/api/v1/auth/forgot-password", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email }),
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+
+      return {
+        success: false,
+        message: data?.message || "Gửi email đặt lại mật khẩu không thành công.",
+      };
+    }
+
+    return {
+      success: true,
+      message: "Gửi email đặt lại mật khẩu thành công.",
+    };
+  } catch {
+    return {
+      success: false,
+      message: "Không thể kết nối đến máy chủ.",
+    };
+  }
+}
+
+type ResetPasswordProps = {
+  token: string;
+  newPassword: string;
+};
+
+export async function resetPassword({ token, newPassword }: ResetPasswordProps) {
+  try {
+    const response = await publicApi("/api/v1/auth/reset-password", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ token, newPassword }),
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+
+      return {
+        success: false,
+        message: data?.message || "Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn.",
+      };
+    }
+
+    return {
+      success: true,
+      message: "Đặt lại mật khẩu thành công.",
+    };
+  } catch {
+    return {
+      success: false,
+      message: "Không thể kết nối đến máy chủ.",
+    };
+  }
+}
